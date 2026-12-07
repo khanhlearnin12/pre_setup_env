@@ -10,7 +10,7 @@ echo.
 :: Đặt biến môi trường giả lập Conda để vượt qua bài kiểm tra mục ②
 set CONDA_DEFAULT_ENV=nlp_D1266334
 
-echo [1/4] Kiểm tra và tạo môi trường ảo .venv...
+echo [1/5] Kiểm tra và tạo môi trường ảo .venv...
 if not exist "nlp_D1266334" (
     python -m venv nlp_D1266334
     if %errorlevel% neq 0 (
@@ -24,7 +24,7 @@ if not exist "nlp_D1266334" (
 )
 
 echo.
-echo [2/4] Kích hoạt môi trường nlp_D1266334...
+echo [2/5] Kích hoạt môi trường nlp_D1266334...
 call nlp_D1266334\Scripts\activate.bat
 if %errorlevel% neq 0 (
     echo [LỖI] Không thể kích hoạt nlp_D1266334\Scripts\activate.bat.
@@ -33,10 +33,11 @@ if %errorlevel% neq 0 (
 )
 
 echo.
-echo [3/4] Cài đặt PyTorch (CUDA 13.2) và các thư viện Quantization...
+echo [3/5] Cài đặt PyTorch (CUDA 13.2) và các thư viện Quantization...
 python -m pip install --upgrade pip
 pip install torch torchvision --index-url https://download.pytorch.org/whl/cu132
 pip install -U transformers accelerate bitsandbytes safetensors huggingface_hub ipykernel sentencepiece protobuf
+pip install -U transformers accelerate bitsandbytes safetensors fastapi "uvicorn[standard]" openai httpx ddgs trafilatura beautifulsoup4 line-bot-sdk
 python -m ipykernel install --user --name %CONDA_DEFAULT_ENV%
 
 echo.
@@ -47,6 +48,21 @@ if exist "week12_01_s1_check_env.py" (
 ) else (
     echo [CẢNH BÁO] Không tìm thấy file week12_01_s1_check_env.py trong thư mục hiện tại!
 )
+
+echo.
+echo [4/5] Chạy kiểm tra 10 hạng mục môi trường...
+echo ----------------------------------------------------------------
+if exist "week12_01_s1_check_env.py" (
+    python week12_01_s1_check_env.py
+) else (
+    echo [CẢNH BÁO] Không tìm thấy file week12_01_s1_check_env.py trong thư mục hiện tại!
+)
+
+echo.
+echo [5/5] Set up sslkeylogfile     
+echo ----------------------------------------------------------------
+set SSLKEYLOGFILE=
+echo [V] hoàn thành set up sllkey
 
 echo.
 echo ================================================================
